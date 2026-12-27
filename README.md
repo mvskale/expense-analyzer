@@ -1,5 +1,4 @@
 What did you predict for Warmup.js, and what did it print? Explain the first line and the error from Part B.
-Output of the warmup.js file below
 
 console.log(a);
 var a = 5;
