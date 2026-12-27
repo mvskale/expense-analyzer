@@ -1,49 +1,177 @@
-What did you predict for Warmup.js, and what did it print? Explain the first line and the error from Part B.
+# JavaScript Exercise Answers
 
+## Warm-up: Hoisting and Variables
+
+### 1. `var` hoisting
+
+**Code:**
+
+```javascript
 console.log(a);
 var a = 5;
-Output: undefined
-Explanation: varibales declared with var keyword are hoisted at the top. During the initial parsing phase, the memory for varibale a is allocated in the execution context and undefined is assigned. So during the code execution phase, console log prints undefined even though the varibale is declared later in the code.
+```
 
+**Output:**
+
+```text
+undefined
+```
+
+**Explanation:**
+
+Variables declared with `var` are hoisted to the top of their scope. During the initial parsing phase, memory is allocated for `a` and it is initialized with `undefined`. Later, when the code executes, `console.log(a)` runs before `a` is assigned `5`, so it prints `undefined`.
+
+### 2. `let` and the temporal dead zone
+
+**Code:**
+
+```javascript
 console.log(b);
 let b = 10;
-Output: ReferenceError: Cannot access 'b' before initialization
-Explanation: variable declared with let is also hoisted at top but stays in temporal deadzone until variable initialization. Hence accessing a varibale declared with let before initilization throws reference error.
+```
 
+**Output:**
+
+```text
+ReferenceError: Cannot access 'b' before initialization
+```
+
+**Explanation:**
+
+Variables declared with `let` are hoisted but remain in the temporal dead zone until they are initialized. Accessing `b` before the initialization statement runs throws a `ReferenceError`.
+
+## Arrays and References
+
+**Code:**
+
+```javascript
 const original = [1, 2, 3];
 const alias = original;
 const copy = [...original];
-alias[0] = 99;
-console.log(original[0], copy[0]);
-Output: 99 1
-Explanation: Varibale Original is an Array. Array in javascripts are of object type and points to the reference. When we assigned original to alias varaible. Both the original and alias variable points to the same memory/reference. and copy varaible is copied using spread operators and creates a new copy instead if referecing to the original one.
-alias at index 0, is assigned with value 99 changing the value at index 0 of original array also changes. Hence 99 is printed and copy[0] is a new array and hence console prints 1
 
+alias[0] = 99;
+
+console.log(original[0], copy[0]);
+```
+
+**Output:**
+
+```text
+99 1
+```
+
+**Explanation:**
+
+Arrays are objects whose variables contain references to the array's memory location. Assigning `original` to `alias` makes both variables reference the same array, so changing `alias[0]` also changes `original[0]`.
+
+The spread operator creates a shallow copy. The `copy` array is a separate array, so changing `alias[0]` does not change `copy[0]`.
+
+## Closures: Counter
+
+**Code:**
+
+```javascript
 function makeCounter() {
-let count = 0;
-return () => {
-count++;
-return count;
-};
+  let count = 0;
+
+  return () => {
+    count++;
+    return count;
+  };
 }
+
 const next = makeCounter();
+
 next();
 next();
 console.log(next());
-Output: 3
-Explanation: makeCounter forms a closure with the count varaible, the inner function remembers the scope of the outside function even after the outer function has complted it's execution. Hence the ouput is 3 after next() is called 3 times.
+```
 
+**Output:**
+
+```text
+3
+```
+
+**Explanation:**
+
+`makeCounter` creates a closure around the `count` variable. The returned function retains access to `count` even after `makeCounter` has finished executing. Calling `next()` three times increments `count` to `3`, which is then printed.
+
+## Console Syntax Error
+
+**Code:**
+
+```javascript
 console.log(0 '0', 0 = '0');
-Ouput: SyntaxError, missing ) after arguments
-Explanation: console.log expects either the string or comma seperated strings and then the closing brackets.
+```
 
-Why did Loop finished print before Async read finished? Who did the reading while your loop was running?
+**Output:**
 
-How does tracker remember spent after createBudgetTracker has returned?
-Ans: createBudgetTracker forms a closure with the spent variable. The inner function spend remembers the scope of the outer function createBudgetTracker even after the createBudgetTracker has already executed.
+```text
+SyntaxError: missing ) after argument list
+```
 
-What does the ^ in front of the lodash version in package.json mean, and why is package-lock.json created?
-Ans: The symbol caret ^ in front of any package/library version ensures the version starts from the specified version say
-14.17.1 and it can have any next minor version until the next major version excluding the major version. E.g.
-allowed versions are 14.18.0 but not 15.0.0 and hence 14.17.1 >= version < 15.0.0.
-When we run the npm install, the npm reads the versions ranges from the package.json file and resolves the exact version to intsall based on ranges and created the lock file package-lock.json with the exact verion tree. It locks the exact version.
+**Explanation:**
+
+The first argument is missing a comma or another valid operator between `0` and `'0'`. In addition, `0 = '0'` attempts to assign a value to a literal, which is invalid. A valid call could use a comma between argument values:
+
+```javascript
+console.log(0, '0');
+```
+
+## Asynchronous JavaScript
+
+**Question:** Why does "Loop finished" print before "Async read finished"? Who performs the reading while the loop is running?
+
+**Answer:**
+
+The loop runs synchronously on the JavaScript main thread. The asynchronous read is delegated to the runtime or to the operating system, and its callback is queued until the call stack is empty. The loop therefore finishes before the asynchronous read callback runs and prints "Async read finished".
+
+## Closures: Budget Tracker
+
+**Question:** How does `tracker` remember `spent` after `createBudgetTracker` has returned?
+
+**Code:**
+
+```javascript
+function createBudgetTracker() {
+  let spent = 0;
+
+  return {
+    spend(amount) {
+      spent += amount;
+      return spent;
+    }
+  };
+}
+
+const tracker = createBudgetTracker();
+```
+
+**Answer:**
+
+`createBudgetTracker` forms a closure around `spent`. The returned `spend` function retains access to the variable's lexical environment even after `createBudgetTracker` has returned, so subsequent calls continue updating the same `spent` value.
+
+## npm Versions and Package Locks
+
+**Question:** What does `^` mean in a lodash version in `package.json`, and why is `package-lock.json` created?
+
+**Answer:**
+
+A caret range allows compatible updates for a package.
+
+For example:
+
+```text
+^14.17.1
+```
+
+allows versions from `14.17.1` up to, but not including, `15.0.0`:
+
+```text
+>=14.17.1 <15.0.0
+```
+
+This allows compatible minor and patch updates while excluding the next major version.
+
+Running `npm install` reads version ranges from `package.json`, resolves the dependency tree, and creates `package-lock.json`. The lock file records the exact resolved versions and dependency structure, making installations reproducible across environments.
