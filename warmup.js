@@ -3,7 +3,7 @@ console.log(a);
 var a = 5;
 // Part B: first predict, then remove the // in front of the next line and run again.
 // Read the error message carefully.
-console.log(b);
+// console.log(b);
 let b = 10;
 const original = [1, 2, 3];
 const alias = original;
