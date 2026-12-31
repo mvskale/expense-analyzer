@@ -45,7 +45,7 @@ const totalsByCategory = {};
 //       if totalsByCategory[e.category] is undefined, set it to 0 first,
 //       then add e.amount to it.
 
-for (ele of expenses) {
+for (const ele of expenses) {
   totalsByCategory[ele.category] =
     (totalsByCategory[ele.category] || 0) + ele.amount;
 }
