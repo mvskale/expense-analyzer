@@ -118,7 +118,7 @@ const newTxt = fs.readFile("expenses.txt", "utf-8", (err, data) => {
   console.log("Async read finished");
 });
 
-for (let i = 0; i < 100000000; ) {
+for (let i = 0; i < 1000000; ) {
   i++;
 }
 console.log("Loop finished");
